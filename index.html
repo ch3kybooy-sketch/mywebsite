@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sebuah Surat Untukmu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 550px;
+    padding: 40px 25px;
+    background: #121212;
+    border: 1px solid #633044;
+    border-radius: 22px;
+    box-shadow: 0 0 40px #ff477e22;
+    z-index: 2;
+}
+
+.heart {
+    font-size: 65px;
+    color: #ff477e;
+    animation: denyut 1.5s infinite;
+}
+
+h1 {
+    color: #ff8aaa;
+    margin: 20px 0;
+    font-size: 32px;
+}
+
+p {
+    color: #cccccc;
+    line-height: 1.9;
+    margin: 20px 0;
+}
+
+button {
+    background: #a83259;
+    color: white;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e64c7d;
+    transform: scale(1.05);
+}
+
+#pesan {
+    display: none;
+    margin-top: 30px;
+    border-top: 1px solid #633044;
+    padding-top: 25px;
+}
+
+#pesan h2 {
+    color: #ff8aaa;
+}
+
+@keyframes denyut {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.hati-terbang {
+    position: fixed;
+    bottom: -30px;
+    color: #ff477e;
+    animation: terbang 7s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes terbang {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 480px) {
+    h1 {
+        font-size: 27px;
+    }
+
+    .container {
+        padding: 30px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heart">♥</div>
+
+    <h1>Hai, Kamu...</h1>
+
+    <p>
+        Ada sesuatu yang ingin aku sampaikan.
+        Sesuatu yang mungkin sederhana,
+        tetapi cukup berarti bagiku.
+    </p>
+
+    <p>
+        Bolehkah aku menyampaikan sesuatu?
+    </p>
+
+    <button onclick="bukaPesan()">
+        Baca Pesanku ♥
+    </button>
+
+    <div id="pesan">
+
+        <h2>Sebuah Perasaan Untukmu</h2>
+
+        <p>
+            Sebenarnya ada perasaan yang selama ini
+            ingin aku ungkapkan kepadamu.
+        </p>
+
+        <p>
+            Aku merasa senang mengenalmu.
+            Ada sesuatu dari dirimu yang membuatmu
+            istimewa di mataku.
+        </p>
+
+        <p>
+            Aku ingin jujur bahwa aku menyukaimu.
+            Aku tidak meminta jawaban sekarang,
+            aku hanya ingin kamu mengetahui
+            apa yang selama ini aku rasakan.
+        </p>
+
+        <p>
+            Apa pun jawabanmu, aku akan tetap
+            menghargai perasaanmu.
+        </p>
+
+        <h2>Terima kasih sudah membaca ♥</h2>
+
+    </div>
+
+</div>
+
+<script>
+
+function bukaPesan() {
+    document.getElementById("pesan").style.display = "block";
+}
+
+function buatHati() {
+    const hati = document.createElement("div");
+
+    hati.className = "hati-terbang";
+    hati.innerHTML = "♥";
+
+    hati.style.left = Math.random() * 100 + "vw";
+    hati.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    document.body.appendChild(hati);
+
+    setTimeout(() => {
+        hati.remove();
+    }, 7000);
+}
+
+setInterval(buatHati, 700);
+
+</script>
+
+</body>
+</html>
